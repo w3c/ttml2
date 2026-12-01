@@ -5,7 +5,7 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - name: Set up JDK
@@ -13,13 +13,11 @@ jobs:
         with:
           java-version: '11'
           distribution: 'temurin'
-      - name: Install Jing
+      - name: Install Jing, xjc
         run: |
           sudo apt-get update
-          sudo apt-get install -y jing
-      - name: Install xjc
-        run: |
-          sudo apt-get install -y jaxb
+          sudo apt-get install -y jing=20241231+repack-1
+          sudo apt-get install -y jaxb=2.3.0.1-11build1
       - name: validate using ant build.xml
         working-directory: ./spec
         run: ant validate

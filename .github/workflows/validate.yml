@@ -1,0 +1,23 @@
+name: Validate spec and resources
+on: 
+  push:
+
+
+jobs:
+  validate:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK
+        uses: actions/setup-java@v2
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+      - name: Install Jing, xjc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jing=20241231+repack-1
+          sudo apt-get install -y jaxb=2.3.0.1-11build1
+      - name: validate using ant build.xml
+        working-directory: ./spec
+        run: ant validate
